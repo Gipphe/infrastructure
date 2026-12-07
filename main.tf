@@ -24,6 +24,7 @@ module "dotfiles-secrets" {
   source      = "./modules/repository"
   name        = "dotfiles-secrets"
   description = "My secrets"
+  visibility  = "private"
 }
 
 module "advent-of-code" {
