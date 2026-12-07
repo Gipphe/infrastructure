@@ -86,7 +86,7 @@ resource "github_repository_ruleset" "default_branch_protection" {
   }
 }
 
-resource "github_respository_ruleset" "additional_rulesets" {
+resource "github_repository_ruleset" "additional_rulesets" {
   for_each = var.additional_rulesets
 
   name        = each.key
@@ -119,10 +119,12 @@ resource "github_respository_ruleset" "additional_rulesets" {
     required_linear_history = each.value.required_linear_history
 
     dynamic "required_status_checks" {
-      for_each = length(each.value.required_status_checks) > 0 ? [0] : []
+      for_each = length(each.value.required_status_checks.checks) > 0 ? [0] : []
       content {
+        do_not_enforce_on_create             = each.value.required_status_checks.do_not_enforce_on_create
+        strict_required_status_checks_policy = each.value.required_status_checks.strict_required_status_checks_policy
         dynamic "required_check" {
-          for_each = toset(each.value.required_status_checks)
+          for_each = toset(each.value.required_status_checks.checks)
           content {
             context        = required_check.key.context
             integration_id = required_check.key.integration_id

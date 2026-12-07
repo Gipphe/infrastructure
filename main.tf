@@ -9,6 +9,42 @@ module "dotfiles" {
     local.status_checks.dpulls
   ]
 
+  additional_rulesets = {
+    "Stacked PRs" = {
+      bypass_actors = {
+        admins = {
+          actor_id    = 5
+          actor_type  = "RepositoryRole"
+          bypass_mode = "always"
+        }
+        dependabot = {
+          actor_id    = 29110
+          actor_type  = "Integration"
+          bypass_mode = "exempt"
+        }
+      }
+      conditions = {
+        include = ["~ALL"]
+        exclude = ["refs/heads/main"]
+      }
+
+      deletion                = false
+      required_linear_history = false
+      non_fast_forward        = false
+      pull_request            = {}
+
+      required_status_checks = {
+        do_not_enforce_on_create             = true
+        strict_required_status_checks_policy = true
+        checks = [
+          local.status_checks.results,
+          local.status_checks.dpulls
+        ]
+      }
+    }
+  }
+}
+
 module "giphtvim" {
   source      = "./modules/repository"
   name        = "giphtvim"

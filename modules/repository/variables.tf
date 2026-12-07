@@ -64,18 +64,23 @@ variable "additional_rulesets" {
     update                  = optional(bool, false)
     deletion                = optional(bool, true)
     required_linear_history = optional(bool, true)
+    non_fast_forward        = optional(bool, true)
 
-    pull_request = object({
+    pull_request = optional(object({
       allowed_merge_methods             = optional(list(string), ["squash"])
       dismiss_stale_reviews_on_push     = optional(bool, true)
       required_approving_review_count   = optional(number, 0)
       required_review_thread_resolution = optional(bool, true)
-    })
+    }), {})
 
-    required_status_checks = list(object({
-      context        = string
-      integration_id = number
-    }))
+    required_status_checks = object({
+      do_not_enforce_on_create             = optional(bool, true)
+      strict_required_status_checks_policy = optional(bool, true)
+      checks = list(object({
+        context        = string
+        integration_id = number
+      }))
+    })
   }))
   default  = {}
   nullable = false
