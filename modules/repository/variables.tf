@@ -19,7 +19,7 @@ variable "visibility" {
 
 variable "has_issues" {
   type        = bool
-  default     = true
+  default     = false
   description = "Whether the repo has an issue board"
   nullable    = false
 }

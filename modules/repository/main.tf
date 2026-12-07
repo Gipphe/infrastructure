@@ -204,12 +204,3 @@ resource "github_repository_ruleset" "additional_rulesets" {
     }
   }
 }
-
-moved {
-  from = github_branch.main
-  to   = github_branch.default
-}
-moved {
-  from = github_repository_ruleset.additional_rulesets["Stacked PRs"]
-  to   = github_repository_ruleset.stacked_prs
-}

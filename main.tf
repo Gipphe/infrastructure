@@ -2,7 +2,6 @@ module "dotfiles" {
   source      = "./modules/repository"
   name        = "dotfiles"
   description = "My NixOS configuration"
-  has_issues  = false
 
   required_status_checks = [
     local.status_checks.results,
@@ -14,12 +13,17 @@ module "giphtvim" {
   source      = "./modules/repository"
   name        = "giphtvim"
   description = "My Neovim config"
-  has_issues  = false
 
   required_status_checks = [
     local.status_checks.results,
     local.status_checks.dpulls
   ]
+}
+
+module "advent-of-code" {
+  source      = "./modules/repository"
+  name        = "advent-of-code"
+  description = "My Advent of Code solutions"
 }
 
 locals {
