@@ -53,6 +53,12 @@ module "infrastructure" {
   description = "My inrastructure"
 }
 
+module "bevy-test" {
+  source      = "./modules/repository"
+  name        = "bevy-test"
+  description = "Bevy game engine testing"
+}
+
 locals {
   integration_ids = {
     github_actions = 15368
