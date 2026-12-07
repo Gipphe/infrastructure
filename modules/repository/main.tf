@@ -85,3 +85,57 @@ resource "github_repository_ruleset" "default_branch_protection" {
     }
   }
 }
+
+resource "github_respository_ruleset" "additional_rulesets" {
+  for_each = var.additional_rulesets
+
+  name        = each.key
+  repository  = github_repository.this.name
+  target      = "branch"
+  enforcement = "active"
+
+  dynamic "bypass_actors" {
+    for_each = each.value.bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
+
+  conditions {
+    ref_name {
+      include = each.value.conditions.include
+      exclude = each.value.conditions.exclude
+    }
+  }
+
+  rules {
+    creation         = each.value.creation
+    deletion         = each.value.deletion
+    update           = each.value.update
+    non_fast_forward = each.value.non_fast_forward
+
+    required_linear_history = each.value.required_linear_history
+
+    dynamic "required_status_checks" {
+      for_each = length(each.value.required_status_checks) > 0 ? [0] : []
+      content {
+        dynamic "required_check" {
+          for_each = toset(each.value.required_status_checks)
+          content {
+            context        = required_check.key.context
+            integration_id = required_check.key.integration_id
+          }
+        }
+      }
+    }
+
+    pull_request {
+      allowed_merge_methods             = each.value.pull_request.allowed_merge_methods
+      dismiss_stale_reviews_on_push     = each.value.pull_request.dismiss_stale_reviews_on_push
+      required_approving_review_count   = each.value.pull_request.required_approving_review_count
+      required_review_thread_resolution = each.value.pull_request.required_review_thread_resolution
+    }
+  }
+}

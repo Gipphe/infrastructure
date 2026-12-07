@@ -1,6 +1,7 @@
 variable "name" {
   type        = string
   description = "Name for the repo"
+  nullable    = false
 }
 
 variable "description" {
@@ -13,24 +14,28 @@ variable "visibility" {
   type        = string
   default     = "public"
   description = "Whether the repo is private or not"
+  nullable    = false
 }
 
 variable "has_issues" {
   type        = bool
   default     = true
   description = "Whether the repo has an issue board"
+  nullable    = false
 }
 
 variable "archived" {
   type        = bool
   default     = false
   description = "Whether the repo is archived"
+  nullable    = false
 }
 
 variable "default_branch_name" {
   type        = string
   default     = "main"
   description = "Name of the default branch"
+  nullable    = false
 }
 
 variable "required_status_checks" {
@@ -38,4 +43,40 @@ variable "required_status_checks" {
     context        = string
     integration_id = number
   }))
+  default     = []
+  description = "Required status checks for the default branch"
+  nullable    = false
+}
+
+variable "additional_rulesets" {
+  type = map(object({
+    bypass_actors = optional(map(object({
+      actor_id    = number
+      actor_type  = string
+      bypass_mode = string
+    })), {})
+    conditions = object({
+      include = list(string)
+      exclude = list(string)
+    })
+
+    creation                = optional(bool, false)
+    update                  = optional(bool, false)
+    deletion                = optional(bool, true)
+    required_linear_history = optional(bool, true)
+
+    pull_request = object({
+      allowed_merge_methods             = optional(list(string), ["squash"])
+      dismiss_stale_reviews_on_push     = optional(bool, true)
+      required_approving_review_count   = optional(number, 0)
+      required_review_thread_resolution = optional(bool, true)
+    })
+
+    required_status_checks = list(object({
+      context        = string
+      integration_id = number
+    }))
+  }))
+  default  = {}
+  nullable = false
 }
