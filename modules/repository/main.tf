@@ -22,19 +22,25 @@ resource "github_repository" "this" {
   archive_on_destroy     = true
 }
 
-resource "github_repository_dependabot_security_updates" "this" {
+resource "github_repository_vulnerability_alerts" "this" {
   repository = github_repository.this.name
   enabled    = true
 }
 
-resource "github_branch" "main" {
+resource "github_repository_dependabot_security_updates" "this" {
+  repository = github_repository.this.name
+  enabled    = true
+  depends_on = [github_repository_vulnerability_alerts.this]
+}
+
+resource "github_branch" "default" {
   repository = github_repository.this.name
   branch     = var.default_branch_name
 }
 
 resource "github_branch_default" "this" {
   repository = github_repository.this.name
-  branch     = github_branch.main.branch
+  branch     = github_branch.default.branch
 }
 
 resource "github_repository_ruleset" "default_branch_protection" {
@@ -67,6 +73,63 @@ resource "github_repository_ruleset" "default_branch_protection" {
     dynamic "required_status_checks" {
       for_each = length(var.required_status_checks) > 0 ? [0] : []
       content {
+        strict_required_status_checks_policy = true
+        do_not_enforce_on_create             = false
+        dynamic "required_check" {
+          for_each = toset(var.required_status_checks)
+          content {
+            context        = required_check.key.context
+            integration_id = required_check.key.integration_id
+          }
+        }
+      }
+    }
+
+    pull_request {
+      allowed_merge_methods             = ["squash"]
+      dismiss_stale_reviews_on_push     = true
+      required_approving_review_count   = 0
+      required_review_thread_resolution = true
+    }
+  }
+}
+
+
+resource "github_repository_ruleset" "stacked_prs" {
+  name        = "Stacked PRs"
+  repository  = github_repository.this.name
+  target      = "branch"
+  enforcement = "active"
+
+  bypass_actors {
+    actor_id    = 5
+    actor_type  = "RepositoryRole"
+    bypass_mode = "always"
+  }
+  bypass_actors {
+    actor_id    = 29110
+    actor_type  = "Integration"
+    bypass_mode = "exempt"
+  }
+  conditions {
+    ref_name {
+      include = ["~ALL"]
+      exclude = ["refs/heads/${github_branch.default.branch}"]
+    }
+  }
+
+  rules {
+    creation                = false
+    update                  = false
+    deletion                = false
+    required_linear_history = false
+    non_fast_forward        = false
+
+    dynamic "required_status_checks" {
+      for_each = length(var.required_status_checks) > 0 ? [0] : []
+      content {
+        do_not_enforce_on_create             = true
+        strict_required_status_checks_policy = true
         dynamic "required_check" {
           for_each = toset(var.required_status_checks)
           content {
@@ -140,4 +203,13 @@ resource "github_repository_ruleset" "additional_rulesets" {
       required_review_thread_resolution = each.value.pull_request.required_review_thread_resolution
     }
   }
+}
+
+moved {
+  from = github_branch.main
+  to   = github_branch.default
+}
+moved {
+  from = github_repository_ruleset.additional_rulesets["Stacked PRs"]
+  to   = github_repository_ruleset.stacked_prs
 }
