@@ -44,6 +44,7 @@ resource "github_branch_default" "this" {
 }
 
 resource "github_repository_ruleset" "default_branch_protection" {
+  count       = var.visibility != "private" ? 1 : 0
   name        = "Default branch protection"
   repository  = github_repository.this.name
   target      = "branch"
@@ -96,6 +97,7 @@ resource "github_repository_ruleset" "default_branch_protection" {
 
 
 resource "github_repository_ruleset" "stacked_prs" {
+  count       = var.visibility != "private" ? 1 : 0
   name        = "Stacked PRs"
   repository  = github_repository.this.name
   target      = "branch"
@@ -150,7 +152,7 @@ resource "github_repository_ruleset" "stacked_prs" {
 }
 
 resource "github_repository_ruleset" "additional_rulesets" {
-  for_each = var.additional_rulesets
+  for_each = var.visibility != "private" ? var.additional_rulesets : {}
 
   name        = each.key
   repository  = github_repository.this.name
@@ -203,4 +205,14 @@ resource "github_repository_ruleset" "additional_rulesets" {
       required_review_thread_resolution = each.value.pull_request.required_review_thread_resolution
     }
   }
+}
+
+moved {
+  from = github_repository_ruleset.default_branch_protection
+  to   = github_repository_ruleset.default_branch_protection[0]
+}
+
+moved {
+  from = github_repository_ruleset.stacked_prs
+  to   = github_repository_ruleset.stacked_prs[0]
 }
