@@ -33,6 +33,13 @@ module "caseof" {
   has_issues  = true
 }
 
+module "ualf" {
+  source      = "./modules/repository"
+  name        = "ualf"
+  description = "A tiny package for parsing LPSS/CGLSS (UALF) strings."
+  has_issues  = true
+}
+
 module "infrastructure" {
   source      = "./modules/repository"
   name        = "infrastructure"
