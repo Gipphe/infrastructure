@@ -20,6 +20,12 @@ module "giphtvim" {
   ]
 }
 
+module "dotfiles-secrets" {
+  source      = "./modules/repository"
+  name        = "dotfiles-secrets"
+  description = "My secrets"
+}
+
 module "advent-of-code" {
   source      = "./modules/repository"
   name        = "advent-of-code"
