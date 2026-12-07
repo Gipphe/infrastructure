@@ -33,6 +33,12 @@ module "caseof" {
   has_issues  = true
 }
 
+module "infrastructure" {
+  source      = "./modules/repository"
+  name        = "infrastructure"
+  description = "My inrastructure"
+}
+
 locals {
   integration_ids = {
     github_actions = 15368
