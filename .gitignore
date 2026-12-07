@@ -2,6 +2,5 @@ result
 .direnv/
 *.tfvars
 .terraform/
-*.tfstate
-*.tfstate.backup
+*.tfstate*
 .env.local

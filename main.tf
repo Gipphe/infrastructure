@@ -26,6 +26,13 @@ module "advent-of-code" {
   description = "My Advent of Code solutions"
 }
 
+module "caseof" {
+  source      = "./modules/repository"
+  name        = "caseof"
+  description = "A case expression-like implementation for javascript"
+  has_issues  = true
+}
+
 locals {
   integration_ids = {
     github_actions = 15368
