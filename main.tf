@@ -8,6 +8,17 @@ module "dotfiles" {
     local.status_checks.results,
     local.status_checks.dpulls
   ]
+
+module "giphtvim" {
+  source      = "./modules/repository"
+  name        = "giphtvim"
+  description = "My Neovim config"
+  has_issues  = false
+
+  required_status_checks = [
+    local.status_checks.results,
+    local.status_checks.dpulls
+  ]
 }
 
 locals {
