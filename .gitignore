@@ -1,0 +1,6 @@
+result
+.direnv/
+*.tfvars
+.terraform/
+*.tfstate
+*.tfstate.backup
