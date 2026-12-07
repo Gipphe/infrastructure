@@ -18,6 +18,26 @@
         "type": "github"
       }
     },
+    "flaketilities": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793174819,
+        "narHash": "sha256-CCN5CLpBLzydPp3bS3lJEjFZrKJwP5olnMrZCPZktcM=",
+        "owner": "Gipphe",
+        "repo": "flaketilities",
+        "rev": "01c6b9202a1441e6f2eb59a4da65d9c5e85846e0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Gipphe",
+        "repo": "flaketilities",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796087880,
@@ -52,6 +72,7 @@
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
+        "flaketilities": "flaketilities",
         "nixpkgs": "nixpkgs"
       }
     }
