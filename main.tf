@@ -65,6 +65,12 @@ module "flaketilities" {
   description = "Simple set of utilities I use in some repoes of mine that use Nix"
 }
 
+module "oldstats" {
+  source      = "./modules/repository"
+  name        = "oldstats"
+  description = "Fully vibecoded alternative to the now-defunct Mystix app, with the aim of self-hosting"
+}
+
 locals {
   integration_ids = {
     github_actions = 15368
