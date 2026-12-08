@@ -77,6 +77,13 @@ module "comfyui-metadata-statistics" {
   description = "Record stats about LORA usage"
 }
 
+module "linux-games-info" {
+  source      = "./modules/repository"
+  name        = "linux-games-info"
+  description = "List of games I have for data processing"
+  visibility  = "private"
+}
+
 locals {
   integration_ids = {
     github_actions = 15368
