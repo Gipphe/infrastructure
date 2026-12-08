@@ -71,6 +71,12 @@ module "oldstats" {
   description = "Fully vibecoded alternative to the now-defunct Mystix app, with the aim of self-hosting"
 }
 
+module "comfyui-metadata-statistics" {
+  source      = "./modules/repository"
+  name        = "comfyui-metadata-statistics"
+  description = "Record stats about LORA usage"
+}
+
 locals {
   integration_ids = {
     github_actions = 15368
