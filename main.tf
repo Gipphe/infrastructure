@@ -84,6 +84,13 @@ module "linux-games-info" {
   visibility  = "private"
 }
 
+module "heidi-60-fake-tickets" {
+  source      = "./modules/repository"
+  name        = "heidi-60-fake-tickets"
+  description = "Mock tickets used for an event"
+  visibility  = "private"
+}
+
 locals {
   integration_ids = {
     github_actions = 15368
