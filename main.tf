@@ -51,6 +51,11 @@ module "infrastructure" {
   source      = "./modules/repository"
   name        = "infrastructure"
   description = "My inrastructure"
+
+  required_status_checks = [
+    local.status_checks.results,
+    local.status_checks.dpulls
+  ]
 }
 
 module "bevy-test" {
