@@ -59,6 +59,12 @@ module "bevy-test" {
   description = "Bevy game engine testing"
 }
 
+module "flaketilities" {
+  source      = "./modules/repository"
+  name        = "flaketilities"
+  description = "Simple set of utilities I use in some repoes of mine that use Nix"
+}
+
 locals {
   integration_ids = {
     github_actions = 15368
