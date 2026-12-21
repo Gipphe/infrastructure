@@ -17,6 +17,16 @@ variable "visibility" {
   nullable    = false
 }
 
+variable "fork" {
+  type = object({
+    source_owner = string
+    source_repo  = string
+  })
+  nullable    = true
+  default     = null
+  description = "The repo is a fork of another repo"
+}
+
 variable "has_issues" {
   type        = bool
   default     = false
