@@ -8,8 +8,8 @@ resource "github_repository" "this" {
   has_wiki        = false
 
   fork         = var.fork != null
-  source_owner = var.fork.source_owner
-  source_repo  = var.fork.source_repo
+  source_owner = try(var.fork.source_owner, null)
+  source_repo  = try(var.fork.source_repo, null)
 
   allow_merge_commit  = false
   allow_squash_merge  = true
