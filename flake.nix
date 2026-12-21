@@ -25,11 +25,11 @@
                 runtimeInputs = [ pkgs.opentofu ];
                 text = /* nu */ ''
                   def main [repo_name: string]: nothing -> nothing {
-                    tofu import $"module.($repo_name).github_repository.this" $repo_name
-                    tofu import $"module.($repo_name).github_branch.default" $"($repo_name):main"
-                    tofu import $"module.($repo_name).github_branch_default.this" $repo_name
-                    tofu import $"module.($repo_name).github_repository_dependabot_security_updates.this" $repo_name
-                    tofu import $"module.($repo_name).github_repository_vulnerability_alerts.this" $repo_name
+                    try {tofu import $"module.($repo_name).github_repository.this" $repo_name}
+                    try {tofu import $"module.($repo_name).github_branch.default" $"($repo_name):main"}
+                    try {tofu import $"module.($repo_name).github_branch_default.this" $repo_name}
+                    try {tofu import $"module.($repo_name).github_repository_dependabot_security_updates.this" $repo_name}
+                    try {tofu import $"module.($repo_name).github_repository_vulnerability_alerts.this" $repo_name}
                   }
                 '';
               }
