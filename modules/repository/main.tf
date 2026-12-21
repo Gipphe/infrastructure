@@ -7,6 +7,10 @@ resource "github_repository" "this" {
   has_projects    = false
   has_wiki        = false
 
+  fork         = var.fork != null
+  source_owner = var.fork.source_owner
+  source_repo  = var.fork.source_repo
+
   allow_merge_commit  = false
   allow_squash_merge  = true
   allow_rebase_merge  = false
