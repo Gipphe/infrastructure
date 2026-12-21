@@ -95,3 +95,10 @@ variable "additional_rulesets" {
   default  = {}
   nullable = false
 }
+
+variable "enable_rulesets" {
+  type        = bool
+  default     = true
+  nullable    = false
+  description = "Whether to enable rulesets or not"
+}
