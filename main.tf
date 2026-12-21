@@ -96,6 +96,18 @@ module "heidi-60-fake-tickets" {
   visibility  = "private"
 }
 
+module "timezone-data-full" {
+  source              = "./modules/repository"
+  name                = "timezone-data-full"
+  description         = "An Elm package containing time zone data from the IANA Time Zone Database"
+  default_branch_name = "master"
+  enable_rulesets     = false
+  fork = {
+    source_owner = "justinmimbs"
+    source_repo  = "timezone-data"
+  }
+}
+
 locals {
   integration_ids = {
     github_actions = 15368
