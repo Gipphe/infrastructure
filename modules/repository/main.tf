@@ -73,7 +73,7 @@ resource "github_repository_ruleset" "default_branch_protection" {
     update           = false
     non_fast_forward = true
 
-    required_linear_history = true
+    required_linear_history = false
 
     dynamic "required_status_checks" {
       for_each = length(var.required_status_checks) > 0 ? [0] : []
